@@ -42,7 +42,7 @@ This plugin connects to **one** third-party SMS provider, the one **you** choose
 * **When you use "Test connection":** the plugin makes a read-only call to the Twilio API to confirm your credentials are valid.
 * **When a customer replies (STOP/HELP/START or any inbound text) or Twilio reports delivery status:** Twilio calls this site's webhook URLs. The plugin verifies Twilio's request signature and stores the message/status in your own database. No customer data is sent out in this direction — it is received from Twilio.
 
-No data is sent to a provider unless you have selected it, entered its credentials, and either send a message or receive one. Apart from the optional support ticket below, this plugin sends no data to the plugin author or any other third party — there is no license check, telemetry, or phone-home.
+Outbound requests use the configured provider credentials when a message is sent or you run a connection check. Replies and delivery reports arrive through the configured provider webhooks. Apart from the optional support ticket below, this plugin sends no data to the plugin author or any other third party — there is no license check, telemetry, or phone-home.
 
 **Support tickets (only when you send one):** the Help & demo page has a support form. When an administrator fills it in, ticks the consent box, and presses **Send ticket**, the plugin sends the name, reply-to email, topic, subject, message, this site's address, and (if ticked) a system report of WordPress/WooCommerce/PHP versions, theme, and active plugin names to the Tillpress support desk at `https://tillpress.com/wp-json/tp/v1/support`. Nothing is sent automatically, in the background, or on a schedule, and no passwords, keys, or customer/order data are included. Service provider: Tillpress (Alex Software Holdings LLC). Privacy policy: https://tillpress.com/privacy/ — Terms: https://tillpress.com/terms/ . "Email instead" opens the same ticket in your own email app and sends nothing from the site.
 
@@ -69,45 +69,47 @@ Twilio's terms and privacy policy:
 
 1. Upload the `orderring-lite` folder to `/wp-content/plugins/`
 2. Activate through the Plugins menu (WooCommerce is optional: without it you can still send texts, use Triggers and get replies)
-3. Open **OrderRing Lite** and enter your Twilio Account SID, Auth Token, and From Number
+3. Open **OrderRing Lite**, choose Twilio, Vonage or Plivo under **SMS provider**, and enter that provider's credentials and sender
 4. Map Ready for Pickup (the plugin registers that status by default)
-5. In the Twilio Console, set the Incoming SMS webhook to the URL shown on the settings screen
+5. In your selected provider's dashboard, configure the incoming-message and delivery-status webhook URLs shown on the settings screen, including the required signature credentials
 
 == Frequently Asked Questions ==
 
 = Do I need a Tillpress account? =
-No. OrderRing Lite is completely self-contained. There is no account to create, no login, and no license key. The plugin never contacts Tillpress (the author's) servers unless you choose to send a support ticket from the Help & demo page. You only need your own Twilio account to send messages.
+No. OrderRing Lite is completely self-contained. There is no account to create, no login, and no license key. The plugin never contacts Tillpress (the author's) servers unless you choose to send a support ticket from the Help & demo page. You need your own Twilio, Vonage or Plivo account to send messages.
 
 = Does it work with a Twilio trial account? =
 Yes. Enter the trial Account SID, Auth Token, and From Number on the settings screen like any other Twilio account. Twilio trial accounts can only send to numbers you have verified in the Twilio Console, so use that for a smoke test. When you are ready to text real customers, upgrade the Twilio account itself — this plugin does not sell Twilio service and has no trial of its own.
 
-= Do I need a Twilio account, and who pays for texts? =
-Yes. You provide Account SID, Auth Token, and a From Number from your own Twilio account. You contract with Twilio directly; this plugin only calls the Twilio API with the credentials you enter. OrderRing Lite never bills you for messages and adds no markup.
+= Do I need an SMS provider account, and who pays for texts? =
+Yes. Choose Twilio, Vonage or Plivo and enter that account's credentials and sender. You contract with your selected provider directly, and it bills you for messages. OrderRing Lite never bills you for messages and adds no markup.
 
 = How much does each SMS actually cost? =
-Whatever Twilio charges for that destination — typically a few cents in the US, more for some international routes, plus any A2P 10DLC or sender-registration fees Twilio collects. The plugin does not resell messages, hold a balance, or add a per-text fee. Check Twilio's current SMS pricing for your From number and destination country before you go live.
+Your selected provider sets the price for the sending number and destination, including any sender-registration charges. The plugin does not resell messages, hold a balance, or add a per-text fee. Check that provider's current pricing before sending messages.
 
 = Where do SMS charges come from? =
-From your own Twilio account. You contract with Twilio directly and Twilio bills you for every message at Twilio's rates. OrderRing Lite adds no markup and never handles payment for messaging — the plugin only calls the Twilio API with the credentials you enter.
+From your own account with the SMS provider you select: Twilio, Vonage or Plivo. That provider bills you at its rates. OrderRing Lite adds no markup and never handles payment for messaging — the plugin uses the provider credentials you enter.
 
 = What data leaves my site? =
-Only what you send to Twilio, and only when you (or the "Ready for Pickup" automation) send a message: the destination phone number, your Twilio "from" number, and the message body (which may include the customer's first name, order number, order total, and tracking number from the merge tags you configure). Nothing is sent to the plugin author or any other third party, except a support ticket you choose to send from the Help & demo page — there is no license check, telemetry, or phone-home. See the "External services" section above for the full breakdown.
+SMS requests go directly to your selected provider using its account credentials, the recipient number, your sender and the message body, including any merge-tag values you choose. Messages can be sent manually, by pickup automation or triggers, or as keyword replies; configured connection checks also contact the provider. Incoming replies and delivery reports reach your site's verified webhooks. The only request to Tillpress is a support ticket you choose to submit with consent from the Help & demo page. There is no license check or telemetry. See the "External services" section above for endpoints, data and privacy policies.
 
-= Do I need A2P 10DLC? =
-If you text US mobile numbers, carriers require A2P 10DLC (or a verified toll-free number). Register that in the Twilio Console. This plugin does not file it for you.
+= How do I handle sender registration? =
+Follow your selected SMS provider's registration instructions for your sending number and destination countries. For Twilio, manage registration in the Twilio Console. Registration is handled with your provider; this plugin does not file it for you.
 
 = Which SMS providers does it work with? =
 Twilio (the default), Vonage and Plivo. Pick one under **OrderRing Lite → Settings → SMS provider** and enter that account's credentials. All three send texts, receive replies (including STOP / HELP / START) and report delivery status. Your opt-out list and consent records are kept when you switch providers, and replies that still reach a provider you used before are honored.
 
 = Does it need WooCommerce? =
 
-No. Without WooCommerce, Lite sends texts through your Twilio account and handles STOP/HELP/START replies. The ready-for-pickup text and the checkout consent box need WooCommerce.
+No. Without WooCommerce, Lite sends texts through your selected Twilio, Vonage or Plivo account, runs WordPress event triggers and handles STOP/HELP/START replies. The ready-for-pickup text and the checkout consent box need WooCommerce.
 
 = Is there a license key or trial? =
 No. Every feature listed above works without a key, trial, or phone-home to the author.
 
 = What if I also install OrderRing (the paid plugin)? =
-Lite steps aside so you do not send duplicate SMS. While both are active, Lite stays idle and shows a notice on the Plugins screen. You can deactivate Lite.
+Lite stays idle while OrderRing Pro is entitled to send, including during an active Pro trial. If Pro entitlement ends, an installed, activated and configured Lite can handle its own free SMS features even while Pro remains activated. Its provider settings, webhook setup, consent and opt-out rules still apply. Lite is a separate plugin and does not unlock Pro features.
+
+The Lite settings screen offers **Copy settings from OrderRing Pro** for a manual transfer of supported settings and the STOP list, with a restorable backup of Lite's settings.
 
 = How do I get support? =
 Open **OrderRing Lite → Help & demo**. The support form there sends your ticket straight to the Tillpress support desk at tillpress.com after you tick the consent box and press Send ticket; you get a ticket number on screen and the reply comes by email. It includes your name, email, message, this site's address, and (optional) a system report of versions, theme, and active plugins; never passwords, keys, or customer data. Prefer email? "Email instead" opens the same ticket in your own email app. You can also use the WordPress.org support forum for this plugin or https://tillpress.com/support/. Replies Monday to Friday, 09:00 to 17:00 Pacific Time; first reply within one business day.
@@ -119,7 +121,7 @@ Yes. On **OrderRing Lite → Help & demo**, click **Create demo data**. It creat
 Only on its own screens. The settings page has a short box listing what the paid OrderRing plugin adds, and the Help & demo page has one box with an optional 20% discount code that can be hidden for good with "Hide this offer". After 14 days and 10 sent texts, OrderRing Lite's own screens ask once for a review, which you can dismiss. There are no dashboard-wide notices, no tracking, and no referral IDs.
 
 = Can I set credentials in wp-config.php? =
-Yes. Define `ORLT_ACCOUNT_SID`, `ORLT_AUTH_TOKEN`, and/or `ORLT_FROM_NUMBER` (the older `ORL_` names still work). Constants override the settings fields so credentials can stay out of the database.
+Yes. For Twilio, define `ORLT_ACCOUNT_SID`, `ORLT_AUTH_TOKEN`, and/or `ORLT_FROM_NUMBER` (the older `ORL_` names still work). Vonage and Plivo also support provider-specific `ORLT_VONAGE_*` and `ORLT_PLIVO_*` constants. Constants override the settings fields so credentials can stay out of the database.
 
 == Screenshots ==
 
