@@ -39,7 +39,7 @@ class ORLT_Auto {
 		}
 		return array(
 			array(
-				self::time_option( 'orlt_quiet_hours_start', '21:00' ),
+				self::time_option( 'orlt_quiet_hours_start', '20:00' ),
 				self::time_option( 'orlt_quiet_hours_end', '08:00' ),
 			),
 		);

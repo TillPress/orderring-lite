@@ -4,7 +4,7 @@ Tags: sms, woocommerce sms, order notifications, twilio, local pickup
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.0
+Stable tag: 1.5.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
@@ -139,6 +139,9 @@ Yes. For Twilio, define `ORLT_ACCOUNT_SID`, `ORLT_AUTH_TOKEN`, and/or `ORLT_FROM
 
 
 
+
+= 1.5.1 =
+* Quiet hours now default to 20:00–08:00 (was 21:00–08:00), matching state laws that limit texts to 8 am–8 pm. Existing saved settings are not changed.
 = 1.5.0 =
 * New Triggers screen (OrderRing Lite → Triggers): text your admin number when someone creates an account, resets their password, posts a comment or sends a Contact Form 7 form. Put any form field in the message as {field:your-name}.
 * A Contact Form 7 form can also text the person who sent it, only when they ticked the consent checkbox you map in the rule. That consent is recorded with the form ID.

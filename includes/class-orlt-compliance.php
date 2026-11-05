@@ -314,7 +314,7 @@ class ORLT_Compliance {
 
 	/**
 	 * Whether $ts falls inside a quiet window (start, end as HH:MM) in any of the zones.
-	 * Windows may wrap midnight (21:00-08:00). Equal start and end means no window.
+	 * Windows may wrap midnight (20:00-08:00). Equal start and end means no window.
 	 *
 	 * @param int        $ts      UTC epoch.
 	 * @param array[]    $windows List of array( start, end ).

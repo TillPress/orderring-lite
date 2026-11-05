@@ -470,7 +470,7 @@ class ORLT_Admin {
 						<td>
 							<label><input type="checkbox" name="orlt_quiet_hours_enabled" value="1" <?php checked( (int) get_option( 'orlt_quiet_hours_enabled', 0 ), 1 ); ?> /> <?php echo esc_html__( 'Hold texts during quiet hours', 'orderring-lite' ); ?></label>
 							<p>
-								<label><?php echo esc_html__( 'From', 'orderring-lite' ); ?> <input type="time" name="orlt_quiet_hours_start" value="<?php echo esc_attr( ORLT_Auto::time_option( 'orlt_quiet_hours_start', '21:00' ) ); ?>" /></label>
+								<label><?php echo esc_html__( 'From', 'orderring-lite' ); ?> <input type="time" name="orlt_quiet_hours_start" value="<?php echo esc_attr( ORLT_Auto::time_option( 'orlt_quiet_hours_start', '20:00' ) ); ?>" /></label>
 								<label><?php echo esc_html__( 'until', 'orderring-lite' ); ?> <input type="time" name="orlt_quiet_hours_end" value="<?php echo esc_attr( ORLT_Auto::time_option( 'orlt_quiet_hours_end', '08:00' ) ); ?>" /></label>
 							</p>
 							<p class="description"><?php echo esc_html__( "Uses the customer's time zone, worked out from the billing country and state, and the store's time zone when it cannot tell. A held text goes out when quiet hours end.", 'orderring-lite' ); ?></p>
