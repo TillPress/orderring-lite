@@ -56,6 +56,19 @@ final class ORLT_Triggers {
 			add_action( 'admin_menu', array( $this, 'menu' ), 20 );
 			add_action( 'admin_post_' . self::SAVE_ACTION, array( $this, 'handle_save' ) );
 		}
+		// Rule hooks attach on init: events() holds translated labels, and translating
+		// before init makes WordPress 6.7+ log a notice on every request.
+		if ( did_action( 'init' ) ) {
+			$this->attach_rules();
+		} else {
+			add_action( 'init', array( $this, 'attach_rules' ), 0 );
+		}
+	}
+
+	/**
+	 * Attach the hooks of the saved rules.
+	 */
+	public function attach_rules() {
 		$this->attach( self::rules() );
 	}
 

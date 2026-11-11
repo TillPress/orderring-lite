@@ -4,7 +4,7 @@ Tags: sms, woocommerce sms, order notifications, twilio, local pickup
 Requires at least: 6.2
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.5.1
+Stable tag: 1.5.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 WC requires at least: 7.0
@@ -140,6 +140,9 @@ Yes. For Twilio, define `ORLT_ACCOUNT_SID`, `ORLT_AUTH_TOKEN`, and/or `ORLT_FROM
 
 
 
+
+= 1.5.2 =
+* Fix: no more "_load_textdomain_just_in_time was called incorrectly" notices in the debug log. Event trigger rules now attach on init instead of earlier.
 = 1.5.1 =
 * Quiet hours now default to 20:00–08:00 (was 21:00–08:00), matching state laws that limit texts to 8 am–8 pm. Existing saved settings are not changed.
 = 1.5.0 =
