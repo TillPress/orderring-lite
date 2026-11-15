@@ -1,9 +1,9 @@
 <?php
 /**
- * Plugin Name:       OrderRing Lite – SMS for WooCommerce
+ * Plugin Name:       OrderRing Lite – SMS Order Notifications & Pickup Texts for WooCommerce
  * Plugin URI:        https://tillpress.com/lite/
  * Description:       Ready-for-pickup SMS for WooCommerce (or any one order status you choose) via your own Twilio account. Checkout consent and STOP/HELP/START included. Bring your own Twilio account — you pay Twilio directly, zero markup.
- * Version:           1.5.2
+ * Version:           1.5.3
  * Author:            Tillpress
  * Author URI:        https://tillpress.com
  * Requires at least: 6.2
@@ -20,7 +20,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'ORLT_VERSION', '1.5.2' );
+define( 'ORLT_VERSION', '1.5.3' );
 define( 'ORLT_BRAND_NAME', 'OrderRing Lite' );
 define( 'ORLT_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'ORLT_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
