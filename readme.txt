@@ -130,6 +130,12 @@ Twilio (the default), Vonage and Plivo. Pick one under **OrderRing Lite → Sett
 
 No. Without WooCommerce, Lite sends texts through your selected Twilio, Vonage or Plivo account, runs WordPress event triggers and handles STOP/HELP/START replies. The ready-for-pickup text and the checkout consent box need WooCommerce.
 
+= Can it send an SMS when a Contact Form 7 form is sent? =
+Yes. On **OrderRing Lite → Triggers**, add a rule for "A Contact Form 7 form is sent". It can text your admin number, and it can text the person who sent the form if they ticked a consent checkbox you map in the rule. Put any form field in the message as {field:your-name}. Only submissions Contact Form 7 accepted start a text, and texts are rate limited per visitor IP and per number.
+
+= Can it text me about new WordPress users, password resets or comments? =
+Yes, on any WordPress site, with or without WooCommerce. Triggers can text your admin number when someone creates an account, after a password is reset, or when a comment is posted. These texts go to your admin number only.
+
 = Is there a license key or trial? =
 No. Every feature listed above works without a key, trial, or phone-home to the author.
 
